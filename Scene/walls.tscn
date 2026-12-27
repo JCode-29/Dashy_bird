@@ -1,15 +1,32 @@
 [gd_scene format=3 uid="uid://dtcb5kk3h1jss"]
 
+[ext_resource type="Script" uid="uid://rbrdvbdmntis" path="res://Scene/Walls.cs" id="1_1tt1i"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pelrl"]
+size = Vector2(40, 688.5)
 
 [node name="walls" type="Node2D" unique_id=2020737559]
+script = ExtResource("1_1tt1i")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=65779157]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1402415026]
+position = Vector2(20, 344.5)
 shape = SubResource("RectangleShape2D_pelrl")
 
 [node name="ColorRect" type="ColorRect" parent="Area2D" unique_id=2020999629]
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 689.0
+color = Color(0, 1, 0, 1)
+
+[node name="Area2D" type="Area2D" parent="Area2D" unique_id=539940008]
+position = Vector2(0, -800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/Area2D" unique_id=2102467752]
+position = Vector2(20, 344.75)
+shape = SubResource("RectangleShape2D_pelrl")
+
+[node name="ColorRect" type="ColorRect" parent="Area2D/Area2D" unique_id=1819581901]
+offset_right = 40.0
+offset_bottom = 689.0
 color = Color(0, 1, 0, 1)

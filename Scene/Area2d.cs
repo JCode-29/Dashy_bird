@@ -8,7 +8,7 @@ public partial class Area2d : Area2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		x = 50;
+		x = 150;
 		y = GetViewportRect().Size.Y / 2;
 		Position = new Vector2(x, y); //doplň odečet z hráčovo výšky
 	}
@@ -26,6 +26,11 @@ public partial class Area2d : Area2D
 			y += 10;
 			Position = new Vector2(x, y);
 		}
+		if (Input.IsActionPressed("dash"))
+		{
+			//doplnit pro nesmrtelnost při používání teto akce
+		}
+
 		//key map event - přidat input kláves (input map)
 	}
 }

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dox5pmkt27gfr" path="res://Scene/Area2d.cs" id="1_easqi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pelrl"]
+size = Vector2(40, 40)
 
 [node name="Bird" type="Node2D" unique_id=199524802]
 
@@ -10,6 +11,7 @@
 script = ExtResource("1_easqi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1505058414]
+position = Vector2(20, 20)
 shape = SubResource("RectangleShape2D_pelrl")
 
 [node name="ColorRect" type="ColorRect" parent="Area2D" unique_id=495408335]

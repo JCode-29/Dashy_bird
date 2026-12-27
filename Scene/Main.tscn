@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://cqm5r8hq85exm"]
 
+[ext_resource type="PackedScene" uid="uid://gwpxuwu5ihnk" path="res://Scene/bird.tscn" id="1_g6ejq"]
+[ext_resource type="PackedScene" uid="uid://dtcb5kk3h1jss" path="res://Scene/walls.tscn" id="2_djkur"]
+
 [node name="Main" type="Node2D" unique_id=739047644]
+
+[node name="Bird" parent="." unique_id=199524802 instance=ExtResource("1_g6ejq")]
+
+[node name="walls" parent="." unique_id=2020737559 instance=ExtResource("2_djkur")]
