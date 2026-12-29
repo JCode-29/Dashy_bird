@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://gwpxuwu5ihnk"]
 
-[ext_resource type="Script" uid="uid://dox5pmkt27gfr" path="res://Scene/Area2d.cs" id="1_easqi"]
+[ext_resource type="Script" uid="uid://dox5pmkt27gfr" path="res://Code/Area2d.cs" id="1_easqi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pelrl"]
 size = Vector2(40, 40)
 
 [node name="Bird" type="Node2D" unique_id=199524802]
 
-[node name="Area2D" type="Area2D" parent="." unique_id=256267170]
+[node name="Area2D" type="Area2D" parent="." unique_id=256267170 groups=["bird_collision"]]
 script = ExtResource("1_easqi")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1505058414]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1505058414 groups=["bird_collision"]]
 position = Vector2(20, 20)
 shape = SubResource("RectangleShape2D_pelrl")
 

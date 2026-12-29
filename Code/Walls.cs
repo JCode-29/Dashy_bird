@@ -2,10 +2,11 @@ using Godot;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection.Metadata;
+using System.Security.Cryptography.X509Certificates;
 
 public partial class Walls : Node2D
 {
-	int secundes;
+	float timer = 0;
 	int x, y;
 	Random rnd = new Random();
 	// Called when the node enters the scene tree for the first time.
@@ -25,14 +26,19 @@ public partial class Walls : Node2D
 			y = rnd.Next(120, 630);
 		}
 
-		if (Input.IsActionPressed("dash") && secundes <= 0)
+		if (Input.IsActionPressed("dash") && timer <= 0)
 		{
 			x -= 150;
-			//nastavit časovač omezení pro používání této akce
+			timer = 3;
+
+			//sound effecty
+			var streamPlayer = GetNode<AudioStreamPlayer2D>("AudioStreamPlayer2D");
+			streamPlayer.Stream = GD.Load<AudioStream>("res://Assets/Sound_effects/dash.mp3");
+			streamPlayer.Play();
 		}
 
 		x -= 5;
-		secundes -= 1;
+		timer -= (float)delta;
 
 		Position = new Vector2(x, y);
 

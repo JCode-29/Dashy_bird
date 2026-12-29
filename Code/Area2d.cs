@@ -31,6 +31,7 @@ public partial class Area2d : Area2D
 			//doplnit pro nesmrtelnost při používání teto akce
 		}
 
+		
 		//key map event - přidat input kláves (input map)
 	}
 }
