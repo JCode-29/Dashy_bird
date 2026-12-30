@@ -35,5 +35,5 @@ offset_right = 40.0
 offset_bottom = 689.0
 color = Color(0, 1, 0, 1)
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1576304110]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=440416145]
 stream = ExtResource("2_de0xw")

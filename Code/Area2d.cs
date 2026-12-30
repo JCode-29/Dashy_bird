@@ -8,6 +8,7 @@ public partial class Area2d : Area2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		AreaEntered += Collision;
 		x = 150;
 		y = GetViewportRect().Size.Y / 2;
 		Position = new Vector2(x, y); //doplň odečet z hráčovo výšky
@@ -26,12 +27,15 @@ public partial class Area2d : Area2D
 			y += 10;
 			Position = new Vector2(x, y);
 		}
-		if (Input.IsActionPressed("dash"))
-		{
-			//doplnit pro nesmrtelnost při používání teto akce
-		}
+	}
 
-		
-		//key map event - přidat input kláves (input map)
+	public void Collision(Area2D area)
+	{
+		var streamPlayer = GetNode<AudioStreamPlayer>("AudioStreamPlayer");
+		streamPlayer.Stream = GD.Load<AudioStream>("res://Assets/Sound_effects/death.mp3");
+		streamPlayer.Play();
+
+		//zastavit hru
+		//dalsi veci: GUI, obrazky, levli u zdi
 	}
 }

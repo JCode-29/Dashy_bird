@@ -32,7 +32,7 @@ public partial class Walls : Node2D
 			timer = 3;
 
 			//sound effecty
-			var streamPlayer = GetNode<AudioStreamPlayer2D>("AudioStreamPlayer2D");
+			var streamPlayer = GetNode<AudioStreamPlayer>("AudioStreamPlayer");
 			streamPlayer.Stream = GD.Load<AudioStream>("res://Assets/Sound_effects/dash.mp3");
 			streamPlayer.Play();
 		}
