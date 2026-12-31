@@ -24,11 +24,6 @@ window/stretch/aspect="expand"
 
 project/assembly_name="Dashy_Bird"
 
-[global_group]
-
-bird_collision="bird"
-wall_collision="wall_collision"
-
 [input]
 
 up={

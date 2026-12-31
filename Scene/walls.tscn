@@ -3,36 +3,36 @@
 [ext_resource type="Script" uid="uid://rbrdvbdmntis" path="res://Code/Walls.cs" id="1_1tt1i"]
 [ext_resource type="AudioStream" uid="uid://dsonshdy2gsqx" path="res://Assets/Sound_effects/dash.mp3" id="2_de0xw"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_de0xw"]
-size = Vector2(40, 688.5)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pelrl"]
 size = Vector2(40, 688.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_de0xw"]
+size = Vector2(40, 1058.75)
 
 [node name="walls" type="Node2D" unique_id=2020737559]
 script = ExtResource("1_1tt1i")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=65779157 groups=["wall_collision"]]
+[node name="UpperArea2D" type="Area2D" parent="." unique_id=539940008]
+position = Vector2(0, -800)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1402415026]
-position = Vector2(20, 344.5)
-shape = SubResource("RectangleShape2D_de0xw")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperArea2D" unique_id=2102467752]
+position = Vector2(20, 344.75)
+shape = SubResource("RectangleShape2D_pelrl")
 
-[node name="ColorRect" type="ColorRect" parent="Area2D" unique_id=2020999629]
+[node name="ColorRect" type="ColorRect" parent="UpperArea2D" unique_id=1819581901]
 offset_right = 40.0
 offset_bottom = 689.0
 color = Color(0, 1, 0, 1)
 
-[node name="Area2D" type="Area2D" parent="Area2D" unique_id=539940008 groups=["wall_collision"]]
-position = Vector2(0, -800)
+[node name="BelowArea2D" type="Area2D" parent="." unique_id=65779157]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/Area2D" unique_id=2102467752]
-position = Vector2(20, 344.75)
-shape = SubResource("RectangleShape2D_pelrl")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BelowArea2D" unique_id=1402415026]
+position = Vector2(20, 529.625)
+shape = SubResource("RectangleShape2D_de0xw")
 
-[node name="ColorRect" type="ColorRect" parent="Area2D/Area2D" unique_id=1819581901]
+[node name="ColorRect" type="ColorRect" parent="BelowArea2D" unique_id=2020999629]
 offset_right = 40.0
-offset_bottom = 689.0
+offset_bottom = 1059.0
 color = Color(0, 1, 0, 1)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=440416145]
